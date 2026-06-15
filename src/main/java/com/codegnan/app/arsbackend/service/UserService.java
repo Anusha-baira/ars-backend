@@ -39,28 +39,28 @@ public class UserService {
 
 
     // SIGN IN
-//    public String loginUser(
-//            String email,
-//            String password) {
-//
-//
-//        User user =
-//        userDao.findByEmailAndPassword(
-//                email,
-//                password);
-//
-//
-//        if(user != null) {
-//
-//
-//            return "Login Successful. Welcome "
-//                    + user.getFullName();
-//
-//        }
-//
-//
-//        return "Invalid Email or Password";
-//
-//    }
+    public String loginUser(
+            String email,
+            String password) {
+
+
+        User user =
+        userDao.findByEmailAndPassword(
+                email,
+                password);
+
+
+        if(user != null) {
+
+
+            return "Login Successful. Welcome "
+                    + user.getFullName();
+
+        }
+
+
+        return "Invalid Email or Password";
+
+    }
 
 }

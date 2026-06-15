@@ -25,16 +25,17 @@ public class AuthController {
 
 
     // SIGN IN API
-//    @PostMapping("/login")
-//    public String login(
-//            @RequestParam String email,
-//            @RequestParam String password){ return userService.loginUser(
-//
-//
-//       
-//                email,
-//                password);
-//
-//    }
+    @PostMapping("/login")
+    public String login(
+            @RequestParam String email,
+            @RequestParam String password){ 
+    	return userService.loginUser(
+
+
+       
+                email,
+                password);
+
+    }
 
 }

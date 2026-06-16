@@ -1,66 +1,31 @@
 package com.codegnan.app.arsbackend.service;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.codegnan.app.arsbackend.dao.UserDao;
 import com.codegnan.app.arsbackend.entity.User;
 
-
-@Service
+@Component
 public class UserService {
-
 
     @Autowired
     private UserDao userDao;
 
-
-    // SIGN UP
-    public String registerUser(User user) {
-
+    @Transactional
+    public boolean signUp(User user) {
 
         User existingUser =
                 userDao.findByEmail(user.getEmail());
 
-
-        if(existingUser != null) {
-
-            return "Email already exists";
-
+        if (existingUser != null) {
+            return false;
         }
 
+        User savedUser = userDao.save(user);
 
-        userDao.save(user);
-
-
-        return "Registration Successful";
-
+        return savedUser != null;
     }
-
-
-    // SIGN IN
-    public String loginUser(
-            String email,
-            String password) {
-
-
-        User user =
-        userDao.findByEmailAndPassword(
-                email,
-                password);
-
-
-        if(user != null) {
-
-
-            return "Login Successful. Welcome "
-                    + user.getFullName();
-
-        }
-
-
-        return "Invalid Email or Password";
-
-    }
-
 }
